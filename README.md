@@ -2,8 +2,8 @@
 
 ## Files
 
-* `index-v3.html` — complete responsive portfolio website (rename to `index.html` when deploying if your host expects that filename).
-* `resume-v3.pdf` — updated resume without certifications or internships (rename to `resume.pdf` in this same folder so the View Resume link works).
+* `index.html` — complete responsive portfolio website (rename to old `index.html` when deploying if your host expects that filename).
+* `resume.pdf` — updated resume without certifications or internships (rename to old `resume.pdf` in this same folder so the View Resume link works).
 
 ## Deploy
 
