@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Degala Satya Vardhan - Resume (Format 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1d63dc;
+      --blue-dark: #154bb0;
+      --sidebar-bg: #eef4fc;
+      --text: #0f2342;
+      --muted: #4b5f7a;
+      --line: #d6e2f0;
+      --bg: #e5eef9;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 60px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Floating toolbar (hidden in PDF) */
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 18px rgba(15, 35, 66, 0.06);
+    }
+
+    .toolbar-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-download {
+      appearance: none;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-download:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Full-page A4 Resume Sheet */
+    .sheet {
+      width: 100%;
+      max-width: 820px;
+      min-height: 1122px; /* A4 ratio at 96dpi */
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(15, 35, 66, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header Band */
+    .header {
+      padding: 34px 40px 24px;
+      border-bottom: 3px solid var(--blue);
+      background: #ffffff;
+    }
+
+    .name {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Two-column body stretching full height */
+    .body-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      padding: 28px 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .side-section-title {
+      margin: 0 0 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      border-bottom: 2px solid #cdddfb;
+      padding-bottom: 5px;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .contact-list a {
+      color: var(--blue-dark);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 1px;
+    }
+
+    .snapshot-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .snapshot-item {
+      background: #ffffff;
+      border: 1px solid #d4e2f4;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    .snapshot-item strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .snapshot-item span {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .side-skills {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      background: #ffffff;
+      color: var(--blue-dark);
+      border: 1px solid #cdddfb;
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Right Main Column */
+    .main-col {
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .main-section-title {
+      margin: 0 0 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 5px;
+    }
+
+    .summary-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #243652;
+      line-height: 1.6;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .role-title {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .role-date {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .role-company {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    ul.bullets {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.93rem;
+      color: #243652;
+    }
+
+    ul.bullets li {
+      margin-bottom: 8px;
+      line-height: 1.55;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e2eaf4;
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+    }
+
+    .edu-left strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .edu-left span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .edu-right {
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Print / Save as PDF styles */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet {
+        max-width: 100%;
+        width: 210mm;
+        min-height: 297mm;
+        height: 297mm;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .sidebar {
+        background: var(--sidebar-bg) !important;
+      }
+      a {
+        color: var(--blue-dark) !important;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- This bar will NOT appear in the downloaded PDF -->
+  <div class="toolbar">
+    <span class="toolbar-note">Edit the text directly in this HTML file, then click Download PDF (choose "Save as PDF").</span>
+    <button class="btn-download" onclick="window.print()">↓ Download PDF</button>
+  </div>
+
+  <!-- Editable Resume Sheet (Format 3: Modern Hybrid) -->
+  <main class="sheet">
+    <header class="header">
+      <h1 class="name">DEGALA SATYA VARDHAN</h1>
+      <p class="subtitle">US Healthcare Revenue Cycle Management | Dental Billing Associate</p>
+    </header>
+
+    <div class="body-grid">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <section>
+          <h2 class="side-section-title">Contact</h2>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Location</span>
+              Hyderabad, Telangana, India
+            </li>
+            <li>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+919381862835">+91 9381862835</a>
+            </li>
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:satyavardhand19@gmail.com">satyavardhand19@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Profiles</span>
+              <a href="https://www.linkedin.com/in/degala-satya-vardhan-571506351" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;·&nbsp;
+              <a href="https://github.com/satyavardhand19-degala" target="_blank" rel="noopener">GitHub</a>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="side-section-title">Profile Snapshot</h2>
+          <div class="snapshot-list">
+            <div class="snapshot-item">
+              <strong>Domain</strong>
+              <span>US Dental Billing</span>
+            </div>
+            <div class="snapshot-item">
+              <strong>Focus</strong>
+              <span>AR Calling &amp; Denial Follow-up</span>
+            </div>
+            <div class="snapshot-item">
+              <strong>Employer</strong>
+              <span>Quantuspro Solutions</span>
+            </div>
+            <div class="snapshot-item">
+              <strong>Qualification</strong>
+              <span>B.Tech (CSE), 2023</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="side-section-title">Core Competencies</h2>
+          <div class="side-skills">
+            <span class="skill-pill">US Dental Billing</span>
+            <span class="skill-pill">Accounts Receivable (AR)</span>
+            <span class="skill-pill">AR Calling</span>
+            <span class="skill-pill">Denial Follow-up</span>
+            <span class="skill-pill">Denial Management</span>
+            <span class="skill-pill">Claims Follow-up</span>
+            <span class="skill-pill">Claim Status Follow-up</span>
+            <span class="skill-pill">Payer Communication</span>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Main Column -->
+      <div class="main-col">
+        <section>
+          <h2 class="main-section-title">Professional Summary</h2>
+          <p class="summary-text">
+            Healthcare RCM professional working in US Dental Billing at Quantuspro Solutions Pvt. Ltd.
+            Experienced in Accounts Receivable (AR) calling, insurance payer follow-up, and denial
+            management, with an additional background in software development and AI-powered projects.
+            Focused on documentation accuracy, consistent follow-up, and supporting timely claim resolution.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="main-section-title">Professional Experience</h2>
+          <div class="role-header">
+            <h3 class="role-title">Dental Billing Associate</h3>
+            <span class="role-date">26 Oct 2026 – Present</span>
+          </div>
+          <p class="role-company">Quantuspro Solutions Pvt. Ltd. · Hyderabad, Telangana, India</p>
+          <ul class="bullets">
+            <li>Perform Accounts Receivable (AR) calling for outstanding US dental claims.</li>
+            <li>Follow up with insurance payers to obtain updates on claim status.</li>
+            <li>Handle denied-claim follow-up and review available denial information.</li>
+            <li>Record payer responses and follow-up details accurately.</li>
+            <li>Support claim resolution through consistent AR and denial follow-up.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="main-section-title">Education</h2>
+          <div class="edu-item">
+            <div class="edu-left">
+              <strong>B.Tech — Computer Science and Engineering</strong>
+              <span>Avanthi Institute of Engineering &amp; Technology</span>
+            </div>
+            <div class="edu-right">2019 – 2023<br />60.9%</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-left">
+              <strong>Intermediate (MPC)</strong>
+              <span>Presidential Junior College</span>
+            </div>
+            <div class="edu-right">2017 – 2019<br />79.8%</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-left">
+              <strong>High School</strong>
+              <span>Sri Chaitanya EM School</span>
+            </div>
+            <div class="edu-right">2017<br />82.62%</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
